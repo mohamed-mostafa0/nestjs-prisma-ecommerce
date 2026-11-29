@@ -1,0 +1,12 @@
+model Brand {
+    id          String @id @default(uuid())
+    name        String
+    slug        String @unique()
+    logo        String
+    createdBy   User   @relation("UserCreatedBrands", fields: [createdById], references: [id])
+    createdById Int
+    products Product[]
+
+    createdAt DateTime @default(now())
+    updatedAt   DateTime  @default(now()) @updatedAt
+}

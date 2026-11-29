@@ -1,0 +1,26 @@
+model Product {
+    id String @id @default(uuid())
+    name String
+    slug String @unique
+    description String 
+    price Decimal @db.Decimal(12 , 2)
+    stock Int @default(0)
+
+    createdById Int
+    createdBy User @relation("UserCreatedProducts",fields: [createdById] , references: [id])
+
+    brandId String
+    brand Brand @relation(fields: [brandId] , references: [id])
+
+    categoryId String
+    category Category @relation(fields: [categoryId] , references: [id])
+
+    createdAt       DateTime      @default(now())
+    updatedAt       DateTime      @updatedAt
+    deletedAt       DateTime?
+
+    @@index([brandId])
+    @@index([categoryId])
+    @@index([createdById])
+
+}
