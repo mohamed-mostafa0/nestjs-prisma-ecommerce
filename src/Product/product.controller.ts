@@ -4,7 +4,8 @@ import { UserRole } from "prisma/generated/prisma/enums";
 import { Auth, AuthUser, type AuthUserType } from "src/Common";
 import { ProductRepository } from "src/Repositories/product.repository";
 import { productService } from "./product.service";
-import { CreateProductDto, ProductFilterDto } from "./product.dto";
+import { CreateProductDto, ProductFilterDto, UpdateStockDto } from "./DTOs";
+import { UpdateProductDto } from "./DTOs/updateProduct.dto";
 
 
 
@@ -60,5 +61,24 @@ export class productController {
         @AuthUser() user:AuthUserType
     ){
         return this.productService.getDeletedProducts(user)
+    }
+
+    @Patch("/stock/:id")
+    @Auth([UserRole.ADMIN])
+    updateStock(
+        @Param("id") id:string,
+        @Body() body:UpdateStockDto
+    ){
+        return this.productService.updateStock(body , id)
+    }
+
+    @Patch("/update/:id")
+    @Auth([UserRole.ADMIN])
+    updateProduct(
+        @Param("id") id:string,
+        @Body() body:UpdateProductDto,
+        @AuthUser() user:AuthUserType
+    ){
+        return this.productService.updateProduct(body , id , user)
     }
 }

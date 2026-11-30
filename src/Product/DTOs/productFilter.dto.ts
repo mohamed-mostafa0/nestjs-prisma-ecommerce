@@ -1,34 +1,13 @@
-import { Transform, Type } from "class-transformer";
-import { IsBoolean, IsEnum, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUUID, Max, min, Min } from "class-validator";
+import { Type } from "class-transformer"
+import { IsEnum, IsInt, IsNumber, IsOptional, IsString, IsUUID, Max, Min } from "class-validator"
 
 
 
 
-export class CreateProductDto {
-    
-    @IsString()
-    @IsNotEmpty()
-    name:string
 
-    @IsString()
-    @IsNotEmpty()
-    description:string
 
-    @IsUUID()
-    brandId:string
 
-    @IsUUID()
-    categoryId:string
 
-    @IsNumber({maxDecimalPlaces:2})
-    @IsPositive()
-    price:number
-
-    @IsOptional()
-    @IsInt()
-    @Min(0)
-    stock?:number
-}
 
 export enum ProductSortBy {
     PRICE = "price",

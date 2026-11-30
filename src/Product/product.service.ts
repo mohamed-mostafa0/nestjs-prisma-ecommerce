@@ -3,7 +3,8 @@ import { Prisma, Product, UserRole } from "prisma/generated/prisma/client";
 import { ProductRepository } from "src/Repositories/product.repository";
 import slugify from "slugify"
 import { AuthUserType } from "src/Common";
-import { CreateProductDto, ProductFilterDto } from "./product.dto";
+import { CreateProductDto, ProductFilterDto, UpdateStockDto } from "./DTOs";
+import { UpdateProductDto } from "./DTOs/updateProduct.dto";
 
 
 
@@ -140,5 +141,74 @@ export class productService {
             orderBy:{deletedAt:"desc"}
         })
         return {deletedProducts}
+    }
+
+    async updateStock(body:UpdateStockDto , id:string){
+        const {operation , quantity} = body
+
+        if(!Number.isInteger(quantity) || quantity <= 0) 
+            throw new BadRequestException("Invalid quantity")
+
+        const product = await this.ProductRepo.findUnique({id})
+        if(!product) throw new NotFoundException("Product not found")
+
+        const where:Prisma.ProductWhereUniqueInput = {
+            id , deletedAt:null
+        }
+
+        let update:Prisma.ProductUncheckedUpdateInput = {}
+
+        switch(operation){
+            case "increase":
+                update.stock = {increment:quantity}
+                break;
+            
+            case "decrease":
+                where.stock = {gte:quantity},
+                update.stock = {decrement:quantity}
+                break;
+            default:
+                throw new BadRequestException("Invalid operation")
+        }
+
+         try {
+        const product = await this.ProductRepo.update(
+            where,
+            update
+        );
+
+        return { product };
+
+    } catch (err) {
+        if (
+            err instanceof Prisma.PrismaClientKnownRequestError &&
+            err.code === "P2025"
+        ) {
+            throw new ConflictException(
+                "Product unavailable or insufficient stock"
+            );
+        }
+
+        throw err;
+    }
+    }
+
+    async updateProduct(body:UpdateProductDto , id:string , user:AuthUserType){
+        const {brandId ,categoryId,description,name,price} = body
+        const product = await this.ProductRepo.findUnique({id})
+
+        if(user.user.role !== UserRole.ADMIN) 
+            throw new UnauthorizedException("You do not have permission to do this action")
+
+        let slug = product?.slug
+        if(name){
+            slug =  slugify(name , {lower:true , replacement:"_" , trim:true})
+        }
+
+        const updatedProduct = await this.ProductRepo.update(
+            {id , deletedAt:null},
+            {...body , slug}
+        )
+        return {updatedProduct}
     }
 } 
