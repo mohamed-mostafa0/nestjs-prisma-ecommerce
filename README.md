@@ -96,3 +96,16 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## Product image uploads
+
+Apply the database migration with `npx prisma migrate deploy --config prisma7.config.ts`.
+
+Admin clients can send `multipart/form-data` to `POST /product/add` or
+`PATCH /product/update/:id`. Add each image under the same `images` field.
+Each request accepts up to five JPEG, PNG, or WebP files under 5 MiB each.
+For creation, send `name`, `description`, `brandId`, `categoryId`, `price`,
+and optionally `stock` as text fields. Updates append any uploaded images.
+Both routes also accept JSON for requests without files.
+
+Product responses include `imageUrls`. Resolve those paths against the API
+origin. Files are stored in `uploads/products` under the app's working directory.

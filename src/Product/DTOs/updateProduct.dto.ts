@@ -1,4 +1,5 @@
-import { IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUUID, Min } from "class-validator"
+import { Transform } from "class-transformer"
+import { IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUUID } from "class-validator"
 
 
 
@@ -26,6 +27,7 @@ export class UpdateProductDto {
 
     @IsOptional()
     @IsNumber({maxDecimalPlaces:2})
+    @Transform(({ value }) => typeof value === "string" && value.trim() ? Number(value) : value)
     @IsPositive()
     price?:number
 

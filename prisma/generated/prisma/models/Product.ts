@@ -75,6 +75,7 @@ export type ProductCountAggregateOutputType = {
   description: number
   price: number
   stock: number
+  imageUrls: number
   createdById: number
   brandId: number
   categoryId: number
@@ -134,6 +135,7 @@ export type ProductCountAggregateInputType = {
   description?: true
   price?: true
   stock?: true
+  imageUrls?: true
   createdById?: true
   brandId?: true
   categoryId?: true
@@ -236,6 +238,7 @@ export type ProductGroupByOutputType = {
   description: string
   price: runtime.Decimal
   stock: number
+  imageUrls: string[]
   createdById: number
   brandId: string
   categoryId: string
@@ -274,6 +277,7 @@ export type ProductWhereInput = {
   description?: Prisma.StringFilter<"Product"> | string
   price?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFilter<"Product"> | number
+  imageUrls?: Prisma.StringNullableListFilter<"Product">
   createdById?: Prisma.IntFilter<"Product"> | number
   brandId?: Prisma.StringFilter<"Product"> | string
   categoryId?: Prisma.StringFilter<"Product"> | string
@@ -292,6 +296,7 @@ export type ProductOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   price?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  imageUrls?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   brandId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
@@ -313,6 +318,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Product"> | string
   price?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFilter<"Product"> | number
+  imageUrls?: Prisma.StringNullableListFilter<"Product">
   createdById?: Prisma.IntFilter<"Product"> | number
   brandId?: Prisma.StringFilter<"Product"> | string
   categoryId?: Prisma.StringFilter<"Product"> | string
@@ -331,6 +337,7 @@ export type ProductOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   price?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  imageUrls?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   brandId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
@@ -354,6 +361,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"Product"> | string
   price?: Prisma.DecimalWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntWithAggregatesFilter<"Product"> | number
+  imageUrls?: Prisma.StringNullableListFilter<"Product">
   createdById?: Prisma.IntWithAggregatesFilter<"Product"> | number
   brandId?: Prisma.StringWithAggregatesFilter<"Product"> | string
   categoryId?: Prisma.StringWithAggregatesFilter<"Product"> | string
@@ -369,6 +377,7 @@ export type ProductCreateInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -384,6 +393,7 @@ export type ProductUncheckedCreateInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdById: number
   brandId: string
   categoryId: string
@@ -399,6 +409,7 @@ export type ProductUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -414,6 +425,7 @@ export type ProductUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   brandId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -429,6 +441,7 @@ export type ProductCreateManyInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdById: number
   brandId: string
   categoryId: string
@@ -444,6 +457,7 @@ export type ProductUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -456,6 +470,7 @@ export type ProductUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   brandId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -474,6 +489,14 @@ export type ProductOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -481,6 +504,7 @@ export type ProductCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   price?: Prisma.SortOrder
   stock?: Prisma.SortOrder
+  imageUrls?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   brandId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
@@ -615,12 +639,21 @@ export type ProductUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
+export type ProductCreateimageUrlsInput = {
+  set: string[]
+}
+
 export type DecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
   decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
   multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type ProductUpdateimageUrlsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -676,6 +709,7 @@ export type ProductCreateWithoutBrandInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -690,6 +724,7 @@ export type ProductUncheckedCreateWithoutBrandInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdById: number
   categoryId: string
   createdAt?: Date | string
@@ -733,6 +768,7 @@ export type ProductScalarWhereInput = {
   description?: Prisma.StringFilter<"Product"> | string
   price?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFilter<"Product"> | number
+  imageUrls?: Prisma.StringNullableListFilter<"Product">
   createdById?: Prisma.IntFilter<"Product"> | number
   brandId?: Prisma.StringFilter<"Product"> | string
   categoryId?: Prisma.StringFilter<"Product"> | string
@@ -748,6 +784,7 @@ export type ProductCreateWithoutCategoryInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -762,6 +799,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdById: number
   brandId: string
   createdAt?: Date | string
@@ -802,6 +840,7 @@ export type ProductCreateWithoutCreatedByInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -816,6 +855,7 @@ export type ProductUncheckedCreateWithoutCreatedByInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   brandId: string
   categoryId: string
   createdAt?: Date | string
@@ -856,6 +896,7 @@ export type ProductCreateManyBrandInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdById: number
   categoryId: string
   createdAt?: Date | string
@@ -870,6 +911,7 @@ export type ProductUpdateWithoutBrandInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -884,6 +926,7 @@ export type ProductUncheckedUpdateWithoutBrandInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -898,6 +941,7 @@ export type ProductUncheckedUpdateManyWithoutBrandInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -912,6 +956,7 @@ export type ProductCreateManyCategoryInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   createdById: number
   brandId: string
   createdAt?: Date | string
@@ -926,6 +971,7 @@ export type ProductUpdateWithoutCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -940,6 +986,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   brandId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -954,6 +1001,7 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdById?: Prisma.IntFieldUpdateOperationsInput | number
   brandId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -968,6 +1016,7 @@ export type ProductCreateManyCreatedByInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: number
+  imageUrls?: Prisma.ProductCreateimageUrlsInput | string[]
   brandId: string
   categoryId: string
   createdAt?: Date | string
@@ -982,6 +1031,7 @@ export type ProductUpdateWithoutCreatedByInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -996,6 +1046,7 @@ export type ProductUncheckedUpdateWithoutCreatedByInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   brandId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1010,6 +1061,7 @@ export type ProductUncheckedUpdateManyWithoutCreatedByInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   stock?: Prisma.IntFieldUpdateOperationsInput | number
+  imageUrls?: Prisma.ProductUpdateimageUrlsInput | string[]
   brandId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1026,6 +1078,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   description?: boolean
   price?: boolean
   stock?: boolean
+  imageUrls?: boolean
   createdById?: boolean
   brandId?: boolean
   categoryId?: boolean
@@ -1044,6 +1097,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   price?: boolean
   stock?: boolean
+  imageUrls?: boolean
   createdById?: boolean
   brandId?: boolean
   categoryId?: boolean
@@ -1062,6 +1116,7 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   price?: boolean
   stock?: boolean
+  imageUrls?: boolean
   createdById?: boolean
   brandId?: boolean
   categoryId?: boolean
@@ -1080,6 +1135,7 @@ export type ProductSelectScalar = {
   description?: boolean
   price?: boolean
   stock?: boolean
+  imageUrls?: boolean
   createdById?: boolean
   brandId?: boolean
   categoryId?: boolean
@@ -1088,7 +1144,7 @@ export type ProductSelectScalar = {
   deletedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "price" | "stock" | "createdById" | "brandId" | "categoryId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "price" | "stock" | "imageUrls" | "createdById" | "brandId" | "categoryId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   brand?: boolean | Prisma.BrandDefaultArgs<ExtArgs>
@@ -1119,6 +1175,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string
     price: runtime.Decimal
     stock: number
+    imageUrls: string[]
     createdById: number
     brandId: string
     categoryId: string
@@ -1557,6 +1614,7 @@ export interface ProductFieldRefs {
   readonly description: Prisma.FieldRef<"Product", 'String'>
   readonly price: Prisma.FieldRef<"Product", 'Decimal'>
   readonly stock: Prisma.FieldRef<"Product", 'Int'>
+  readonly imageUrls: Prisma.FieldRef<"Product", 'String[]'>
   readonly createdById: Prisma.FieldRef<"Product", 'Int'>
   readonly brandId: Prisma.FieldRef<"Product", 'String'>
   readonly categoryId: Prisma.FieldRef<"Product", 'String'>

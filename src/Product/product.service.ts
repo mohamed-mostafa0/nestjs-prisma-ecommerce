@@ -5,6 +5,7 @@ import slugify from "slugify"
 import { AuthUserType } from "src/Common";
 import { CreateProductDto, ProductFilterDto, UpdateStockDto } from "./DTOs";
 import { UpdateProductDto } from "./DTOs/updateProduct.dto";
+import { saveProductImages, type ProductImageUpload } from "./product-images";
 
 
 
@@ -13,7 +14,7 @@ import { UpdateProductDto } from "./DTOs/updateProduct.dto";
 export class productService {
     constructor(private ProductRepo:ProductRepository){}
 
-    async addProduct(body:CreateProductDto , user:AuthUserType){
+    async addProduct(body:CreateProductDto , user:AuthUserType, images: ProductImageUpload[] = []){
         const { name , description , brandId , categoryId , price , stock} = body
 
         const isNameExists = await this.ProductRepo.findOne({name})
@@ -22,9 +23,9 @@ export class productService {
         const slug = slugify(name , {lower:true , replacement:"_" , trim:true})
         
         try{
-            const product = await this.ProductRepo.create({
-                name , description , createdById:user.user.id , brandId , categoryId , price ,slug , stock:stock??0
-            })
+            const product = await saveProductImages(images, (imageUrls) => this.ProductRepo.create({
+                name , description , createdById:user.user.id , brandId , categoryId , price ,slug , stock:stock??0, imageUrls
+            }))
             
             return {product}
         }catch(err){
@@ -193,7 +194,7 @@ export class productService {
     }
     }
 
-    async updateProduct(body:UpdateProductDto , id:string , user:AuthUserType){
+    async updateProduct(body:UpdateProductDto , id:string , user:AuthUserType, images: ProductImageUpload[] = []){
         const {brandId ,categoryId,description,name,price} = body
         const product = await this.ProductRepo.findUnique({id})
 
@@ -205,10 +206,10 @@ export class productService {
             slug =  slugify(name , {lower:true , replacement:"_" , trim:true})
         }
 
-        const updatedProduct = await this.ProductRepo.update(
+        const updatedProduct = await saveProductImages(images, (imageUrls) => this.ProductRepo.update(
             {id , deletedAt:null},
-            {...body , slug}
-        )
+            {...body , slug, ...(imageUrls.length > 0 ? { imageUrls: { push: imageUrls } } : {})}
+        ))
         return {updatedProduct}
     }
-} 
+}

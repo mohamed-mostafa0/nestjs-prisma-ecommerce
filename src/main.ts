@@ -1,14 +1,13 @@
+import "dotenv/config";
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
-import { AuthController } from './Auth/auth.controller';
 import { UnifiedResponseInterceptor } from './Common';
 import { ValidationPipe } from '@nestjs/common';
 import { PrismaExceptionFilter } from './Common/Utils/prisma-exception.utils';
-// import { main, prisma } from 'src';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.useGlobalPipes(
     new ValidationPipe({
         whitelist: true,

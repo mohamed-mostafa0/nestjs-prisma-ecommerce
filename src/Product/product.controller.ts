@@ -1,11 +1,10 @@
-import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query } from "@nestjs/common";
-import {type Product } from "prisma/generated/prisma/client";
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UploadedFiles, UseInterceptors } from "@nestjs/common";
 import { UserRole } from "prisma/generated/prisma/enums";
 import { Auth, AuthUser, type AuthUserType } from "src/Common";
-import { ProductRepository } from "src/Repositories/product.repository";
 import { productService } from "./product.service";
 import { CreateProductDto, ProductFilterDto, UpdateStockDto } from "./DTOs";
 import { UpdateProductDto } from "./DTOs/updateProduct.dto";
+import { ProductImagesInterceptor, productImagesPipe, type ProductImageUpload } from "./product-images";
 
 
 
@@ -16,11 +15,13 @@ export class productController {
 
     @Post("add")
     @Auth([UserRole.ADMIN])
+    @UseInterceptors(ProductImagesInterceptor)
     addProduct(
         @Body() body:CreateProductDto,
-        @AuthUser() user:AuthUserType
+        @AuthUser() user:AuthUserType,
+        @UploadedFiles(productImagesPipe) images?: ProductImageUpload[]
     ){
-        return this.productService.addProduct(body , user)
+        return this.productService.addProduct(body , user, images)
     }
 
     @Get("/one/:id")
@@ -74,11 +75,13 @@ export class productController {
 
     @Patch("/update/:id")
     @Auth([UserRole.ADMIN])
+    @UseInterceptors(ProductImagesInterceptor)
     updateProduct(
         @Param("id") id:string,
         @Body() body:UpdateProductDto,
-        @AuthUser() user:AuthUserType
+        @AuthUser() user:AuthUserType,
+        @UploadedFiles(productImagesPipe) images?: ProductImageUpload[]
     ){
-        return this.productService.updateProduct(body , id , user)
+        return this.productService.updateProduct(body , id , user, images)
     }
 }
