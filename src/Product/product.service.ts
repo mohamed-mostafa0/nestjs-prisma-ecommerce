@@ -3,7 +3,7 @@ import { Prisma, Product } from "prisma/generated/prisma/client";
 import { ProductRepository } from "src/Repositories/product.repository";
 import slugify from "slugify"
 import { AuthUserType } from "src/Common";
-import { CreateProductDto } from "./product.dto";
+import { CreateProductDto, ProductFilterDto } from "./product.dto";
 
 
 
@@ -46,9 +46,64 @@ export class productService {
         return {product}
     }
 
-    async getAllProducts(){
-        const products = await this.ProductRepo.findMany()
-        return {products}
+    async getAllProducts(filters:ProductFilterDto){
+        const {
+            search, categoryId, brandId, minPrice, maxPrice,
+            sortBy, sortOrder, page, limit } = filters;
+
+        const where:Prisma.ProductWhereInput = {
+            deletedAt:null
+        }
+
+        if(search){
+            where.name = {
+                contains:search,
+                mode:"insensitive"
+            }
+        }
+
+        if(categoryId){
+            where.categoryId = categoryId
+        }
+
+        if(brandId){
+            where.brandId = brandId
+        } 
+
+        if(minPrice !== undefined || maxPrice !== undefined){
+            if(minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice ){
+                throw new BadRequestException("Minimum price cannot exceed maximum price")
+            }
+            where.price = {
+                lte:maxPrice,
+                gte:minPrice
+            }
+        }
+
+        const products = await this.ProductRepo.findMany({
+            where,
+            skip:(page - 1) * 10,
+            take:limit,
+            // orderBy:[
+            //     {sortBy: sortOrder},
+            //     {id: "asc"}
+            // ]
+        })
+
+        const total = await this.ProductRepo.count(where)
+        console.log(where);
+        
+
+        return {
+            products,
+            pagination:{
+                limit,
+                page,
+                total,
+                totalPages:Math.ceil(total / limit)
+            }
+        }
+
     }
 
     async getProductsByCategory(categoryId:string){

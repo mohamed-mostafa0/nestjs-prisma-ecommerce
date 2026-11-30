@@ -1,10 +1,10 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post } from "@nestjs/common";
+import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Query } from "@nestjs/common";
 import {type Product } from "prisma/generated/prisma/client";
 import { UserRole } from "prisma/generated/prisma/enums";
 import { Auth, AuthUser, type AuthUserType } from "src/Common";
 import { ProductRepository } from "src/Repositories/product.repository";
 import { productService } from "./product.service";
-import { CreateProductDto } from "./product.dto";
+import { CreateProductDto, ProductFilterDto } from "./product.dto";
 
 
 
@@ -30,8 +30,10 @@ export class productController {
     }
 
     @Get("/all")
-    getAllProducts(){
-        return this.productService.getAllProducts()
+    getAllProducts(
+        @Query() filters:ProductFilterDto
+    ){
+        return this.productService.getAllProducts(filters)
     }
 
     @Get("by-category/:id")
