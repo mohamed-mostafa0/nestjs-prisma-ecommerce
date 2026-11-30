@@ -1,5 +1,5 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import { Prisma, Product } from "prisma/generated/prisma/client";
+import { BadRequestException, ConflictException, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
+import { Prisma, Product, UserRole } from "prisma/generated/prisma/client";
 import { ProductRepository } from "src/Repositories/product.repository";
 import slugify from "slugify"
 import { AuthUserType } from "src/Common";
@@ -82,11 +82,11 @@ export class productService {
 
         const products = await this.ProductRepo.findMany({
             where,
-            skip:(page - 1) * 10,
+            skip:(page - 1) * limit,
             take:limit,
-            // orderBy:[
-            //     {sortBy: sortOrder},
-            //     {id: "asc"}
+            // orderBy: [
+            //     { [sortBy]: sortOrder },
+            //     { id: "asc" }
             // ]
         })
 
@@ -106,8 +106,39 @@ export class productService {
 
     }
 
-    async getProductsByCategory(categoryId:string){
-        const products = await this.ProductRepo.findMany({where:{categoryId}})
-        return {products}
+
+    async deleteProduct(id:string , user:AuthUserType){
+        const product = await this.ProductRepo.findUnique({id})
+        
+        if(!product) throw new NotFoundException("Product is not found")
+        if(product?.createdById !== user.user.id)
+             throw new UnauthorizedException("Unauthorized, you do not have the permission to do this action")
+
+        await this.ProductRepo.softDelete({id})
+        return {message:"Product deleted successfully (soft)"}
+    }
+
+    async restoreProduct(id:string , user:AuthUserType){
+        const product = await this.ProductRepo.findUnique({id})
+        if(!product) throw new NotFoundException("Product not found")
+
+        if(product?.createdById !== user.user.id) 
+            throw new UnauthorizedException("You do not have the permission to do this action")
+
+        if(product.deletedAt === null) return {message:"Product is already active"}
+
+        await this.ProductRepo.restore({id})
+        return {message:"Product restored successfully"}
+    }
+
+    async getDeletedProducts(user:AuthUserType){
+        if(user.user.role !== UserRole.ADMIN) 
+            throw new UnauthorizedException("You do not have the permission to do this action")
+
+        const deletedProducts = await this.ProductRepo.findMany({
+            where:{deletedAt:{not: null}} ,
+            orderBy:{deletedAt:"desc"}
+        })
+        return {deletedProducts}
     }
 } 

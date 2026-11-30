@@ -15,4 +15,17 @@ Prisma.ProductWhereInput
     constructor(prisma:PrismaService){
         super(prisma.product)
     }
+
+    async softDelete(where:Prisma.ProductWhereUniqueInput){
+        return this.update(where , {deletedAt:new Date()})
+    }
+
+    async findActive(where?: Prisma.ProductWhereInput) {
+        const activeFilter = { deletedAt: null };
+        return this.findMany({where: { ...where, ...activeFilter }});
+    }
+
+    async restore(where:Prisma.ProductWhereUniqueInput){
+        return this.update(where , {deletedAt:null})
+    }
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Query } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query } from "@nestjs/common";
 import {type Product } from "prisma/generated/prisma/client";
 import { UserRole } from "prisma/generated/prisma/enums";
 import { Auth, AuthUser, type AuthUserType } from "src/Common";
@@ -36,10 +36,29 @@ export class productController {
         return this.productService.getAllProducts(filters)
     }
 
-    @Get("by-category/:id")
-    getProductsByCategory(
-        @Param(":id") id:string
+    @Delete(":id")
+    @Auth([UserRole.ADMIN])
+    deleteProduct(
+        @Param("id") id:string,
+        @AuthUser() user:AuthUserType
     ){
-        return this.productService.getProductsByCategory(id)
+        return this.productService.deleteProduct(id , user)
+    }
+
+    @Patch("/restore/:id")
+    @Auth([UserRole.ADMIN])
+    restoreProduct(
+        @Param("id") id:string,
+        @AuthUser() user:AuthUserType
+    ){
+        return this.productService.restoreProduct(id , user)
+    }
+
+    @Get("deleted-products")
+    @Auth([UserRole.ADMIN])
+    getDeletedProducts(
+        @AuthUser() user:AuthUserType
+    ){
+        return this.productService.getDeletedProducts(user)
     }
 }
